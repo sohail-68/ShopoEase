@@ -69,54 +69,53 @@ console.log(result);
         return;
       }
 
-      // ================= RAZORPAY FLOW =================
-      // const options = {
-      //   key: "rzp_test_pVQpC22qnKIhBQ",
-      //   amount: razorpayOrder.amount,
-      //   currency: "INR",
-      //   name: "My Shop",
-      //   description: "Order Payment",
-      //   order_id: razorpayOrder.id,
+      const options = {
+        key: "rzp_test_pVQpC22qnKIhBQ",
+        amount: razorpayOrder.amount,
+        currency: "INR",
+        name: "My Shop",
+        description: "Order Payment",
+        order_id: razorpayOrder.id,
 
-      //   handler: async function (response) {
-      //     const verifyRes = await fetch(
-      //       "https://angular-server-mxyp.onrender.com/api/orders/verify",
-      //       {
-      //         method: "POST",
-      //         headers: { "Content-Type": "application/json" },
-      //         body: JSON.stringify({
-      //           orderId: order._id,
-      //           razorpay_order_id: response.razorpay_order_id,
-      //           razorpay_payment_id: response.razorpay_payment_id,
-      //           razorpay_signature: response.razorpay_signature,
-      //           paidBy: {
-      //             name: user?.name,
-      //             email: user?.email,
-      //             phone: user?.phone
-      //           }
-      //         })
-      //       }
-      //     );
+        handler: async function (response) {
+          const verifyRes = await fetch(
+            "https://angular-server-mxyp.onrender.com/api/orders/verify",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                orderId: order._id,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                paidBy: {
+                  name: user?.name,
+                  email: user?.email,
+                  phone: user?.phone
+                }
+              })
+            }
+          );
 
-      //     const data = await verifyRes.json();
-      //     if (data.success) {
-      //       dispatch(clearCart());
-      //       navigate(`/order-success/${order._id}`);
-      //     } else {
-      //       alert("Payment verification failed");
-      //     }
-      //   },
+          const data = await verifyRes.json();
+          if (data.success) {
+            dispatch(clearCart());
+            navigate(`/order-success/${order._id}`);
+          } else {
+            alert("Payment verification failed");
+          }
+        },
 
-      //   prefill: {
-      //     name: user?.name,
-      //     email: user?.email,
-      //     contact: user?.phone
-      //   },
+        prefill: {
+          name: user?.name,
+          email: user?.email,
+          contact: user?.phone
+        },
 
-      //   theme: { color: "#3399cc" }
-      // };
+        theme: { color: "#3399cc" }
+      };
 
-      // new window.Razorpay(options).open();
+      new window.Razorpay(options).open();
     } catch (err) {
       console.error(err);
       alert("Order failed");

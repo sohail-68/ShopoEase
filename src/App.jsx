@@ -97,32 +97,8 @@ function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
 
-            {/* Protected Routes */}
-            {/* 
-            <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
-              <Route path="" element={<Menu />} />
-              <Route path="users" element={<Users />} />
-              <Route path="slider" element={<Slider />} />
-              <Route path="media" element={<Media />} />
-              <Route path="blog" element={<Blog />} />
-              <Route path="blog/:id" element={<BlogDetail />} />
-              <Route path="getblog" element={<GetBlog />} />
-              <Route path="campaign" element={<Campaign />} />
-              <Route path="getcampign" element={<GetCampaign />} />
-              <Route path="team" element={<Team />} />
-              <Route path="teammember" element={<TeamMember />} />
-              <Route path="campaign/:id" element={<CampaignDetails />} />
-              <Route path="pages" element={<CreatePage />} />
-              <Route path="getpages/:id" element={<GetPages />} />
-              <Route path="allpages" element={<Allpages />} />
-              <Route path="home" element={<HomeContentCrud />} />
-              <Route path="profile" element={<Profile />} />
-              <Route path="submenu/:id" element={<SubMenu />} />
-              <Route path="submenuPage/:id" element={<SubmenuPage />} />
-            </Route>
-            */}
+          
 
-            {/* Main App Protected Routes */}
             <Route element={<ProtectedRoute><MainLayout /></ProtectedRoute>}>
               <Route path="/" element={<HomaPage />} />
               <Route path="profile" element={<Profile />} />
@@ -136,7 +112,6 @@ function App() {
               <Route path="cart" element={<Cart />} />
             </Route>
 
-            {/* Catch all route - redirect to home or login based on auth */}
             <Route path="*" element={
               localStorage.getItem('token') ? 
                 <HomaPage /> : 

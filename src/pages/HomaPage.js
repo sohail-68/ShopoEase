@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronDown, ChevronRight, Search, ShoppingCart, User, Menu, X, TrendingUp, Star, ArrowRight } from 'lucide-react';
+import { ChevronDown, ChevronRight, Search, ShoppingCart, User, Menu, X, TrendingUp, Star, ArrowRight, TagIcon } from 'lucide-react';
 import { GetAllCategory } from '../services/homeapi';
-
+import {
+  FiArrowRight, FiChevronRight, FiChevronDown, FiGrid,
+  FiTag, FiPackage, FiZap, FiTrendingUp, FiLayers,
+} from "react-icons/fi";
 const HomePage = () => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -17,7 +20,6 @@ const HomePage = () => {
 
     const navigate = useNavigate();
 
-    // Check if mobile
     useEffect(() => {
         const checkMobile = () => {
             setIsMobile(window.innerWidth < 768);
@@ -89,6 +91,8 @@ const HomePage = () => {
         return iconMap.default;
     };
 
+    console.log(categories);
+    
     const handleSearch = (e) => {
         if (e.key === 'Enter' && searchQuery.trim()) {
             navigate(`/results?q=${encodeURIComponent(searchQuery.trim())}`);
@@ -96,6 +100,9 @@ const HomePage = () => {
     };
 
     const featuredCategories = categories.slice(0, 8);
+const card  = "bg-white border border-slate-200 rounded-2xl";
+const ring  = "focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2";
+const chip  = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium";
 
     if (loading) {
         return (
@@ -128,367 +135,507 @@ const HomePage = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-br from-blue-50 to-white">
-           
+   <div className="min-h-screen bg-gradient-to-b from-stone-50 via-white to-stone-50 text-stone-900">
 
-            {/* Hero Banner - Flipkart Style */}
-            <section className="container mx-auto px-4 py-8">
-                <div className="bg-gradient-to-r from-[#2874f0] to-blue-600 rounded-2xl p-8 text-white relative overflow-hidden">
-                    <div className="relative z-10">
-                        <h1 className="text-4xl md:text-5xl font-bold mb-4">
-                            Big Billion Days
-                        </h1>
-                        <p className="text-xl mb-6 opacity-90">
-                            Up to 80% off on Electronics, Fashion & more
-                        </p>
-                        <button 
-                            className="bg-white text-[#2874f0] px-8 py-3 rounded-lg font-bold hover:bg-gray-100 transition-all duration-200 shadow-lg"
-                            onClick={() => navigate('/results')}
-                        >
-                            Shop Now <ArrowRight className="inline ml-2 h-5 w-5" />
-                        </button>
-                    </div>
-                    <div className="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-blue-400 to-transparent opacity-20"></div>
-                </div>
-            </section>
+  {/* ============================================================
+      HERO BANNER
+  ============================================================ */}
+  <section className="container mx-auto px-4 max-w-7xl pt-6 pb-4">
+    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 text-white">
 
-            {/* Featured Categories - Improved Hover Menu */}
-            <section className="container mx-auto px-4 py-8">
-                <div className="flex items-center justify-between mb-8">
-                    <h2 className="text-3xl font-bold text-gray-900">Featured Categories</h2>
-                    <button 
-                        className="text-[#2874f0] hover:text-blue-700 font-semibold flex items-center"
-                        onClick={() => navigate('/results')}
-                    >
-                        View All <ChevronRight className="ml-1 h-5 w-5" />
-                    </button>
-                </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4 relative">
-                    {featuredCategories.map((category, index) => (
-                        <div 
-                            key={index}
-                            className="group relative"
-                            onMouseEnter={() => setHoverEnter(index)}
-                            onMouseLeave={() => {
-                                setHoverEnter(null);
-                                setHoverSubIndex(null);
-                            }}
-                        >
-                            {/* Main Category Card */}
-                            <div 
-                                className="bg-white rounded-2xl p-4 shadow-sm hover:shadow-lg transition-all duration-300 group-hover:scale-105 text-center border border-gray-100 cursor-pointer"
-                                onClick={() => navigate(`/results?category=${category.category}`)}
-                            >
-                                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-3 group-hover:from-blue-200 group-hover:to-blue-300 transition-all duration-300">
-                                    <span className="text-xl sm:text-2xl">{getCategoryIcon(category.category)}</span>
-                                </div>
-                                <h3 className="text-xs sm:text-sm font-semibold text-gray-800 group-hover:text-[#2874f0] transition-colors line-clamp-2">
-                                    {category.category}
-                                </h3>
-                                <p className="text-xs text-gray-500 mt-1">
-                                    {category.subCategories.length} items
-                                </p>
-                            </div>
+      {/* Grid pattern */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
+        }}
+      />
 
-                            {/* Hover Menu */}
-                          {hoverEnter === index && category.subCategories.length > 0 && (
-    <div className="absolute top-full left-0 mt-3 w-[300px] bg-white rounded-xl shadow-2xl border border-gray-200 z-50 max-h-[480px] overflow-hidden">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-[#2874f0] to-blue-600 p-4 text-white">
-            <h3 className="font-bold text-lg truncate">{category.category}</h3>
-            <p className="text-blue-100 text-sm opacity-90">Explore sub-categories</p>
-        </div>
-        
-        {/* Sub Categories - Scrollable */}
-        <div className="p-4 max-h-[320px] overflow-y-auto">
-            <div className="space-y-2">
-                {category.subCategories.map((subCategory, subIndex) => (
-                    <div 
-                        key={subIndex}
-                        className="relative group/sub"
-                        onMouseEnter={() => setHoverSubIndex(subIndex)}
-                        onMouseLeave={() => setHoverSubIndex(null)}
-                    >
-                        <div 
-                            className="flex items-center justify-between p-3 rounded-lg hover:bg-blue-50 cursor-pointer transition-all duration-200 border border-transparent hover:border-blue-200 group-hover/sub:bg-blue-50"
-                            onClick={() => navigate(`/results?category=${category.category}&subCategory=${subCategory.subCategory}`)}
-                        >
-                            <div className="flex items-center space-x-3 min-w-0 flex-1">
-                                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                                    <span className="text-green-600 text-sm">🔹</span>
-                                </div>
-                                <div className="min-w-0">
-                                    <h4 className="font-semibold text-gray-800 text-sm truncate">
-                                        {subCategory.subCategory}
-                                    </h4>
-                                    <p className="text-xs text-gray-500 mt-0.5">
-                                        {subCategory.subSubCategories.length} items
-                                    </p>
-                                </div>
-                            </div>
-                            <ChevronRight className="h-4 w-4 text-gray-400 flex-shrink-0 ml-2" />
-                        </div>
+      {/* Glow blobs */}
+      <div aria-hidden className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-indigo-500/30 blur-3xl" />
+      <div aria-hidden className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-fuchsia-500/20 blur-3xl" />
 
-                        {/* Sub-Sub Categories - Fix overflow issues */}
-                        {hoverSubIndex === subIndex && subCategory.subSubCategories.length > 0 && (
-                            <div className="absolute left-full top-0 ml-2 w-[360px] bg-white rounded-lg shadow-xl border border-gray-200 z-50 max-h-[320px] overflow-hidden">
-                                <div className="p-4 max-h-[320px] flex flex-col">
-                                    <h5 className="font-semibold text-gray-800 mb-3 text-sm border-b pb-2 truncate">
-                                        {subCategory.subCategory}
-                                    </h5>
-                                    <div className="flex-1 overflow-y-auto">
-                                        <div className="space-y-2">
-                                            {subCategory.subSubCategories.map((subSubCategory, subSubIndex) => (
-                                                <div
-                                                    key={subSubIndex}
-                                                    className="flex items-center justify-between p-3 rounded-lg hover:bg-green-50 cursor-pointer transition-all duration-200 border border-transparent hover:border-green-200"
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        navigate(`/results?category=${category.category}&subCategory=${subCategory.subCategory}&subSubCategory=${subSubCategory}`);
-                                                    }}
-                                                >
-                                                    <div className="flex items-center space-x-3 min-w-0 flex-1">
-                                                        <span className="text-green-500 text-base">🔸</span>
-                                                        <span className="text-sm text-gray-700 group-hover:text-green-600 truncate">
-                                                            {subSubCategory}
-                                                        </span>
-                                                    </div>
-                                                    <button className="bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded text-xs font-medium transition-colors flex-shrink-0 ml-2">
-                                                        View
-                                                    </button>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                ))}
-            </div>
-        </div>
+      <div className="relative grid lg:grid-cols-[1.2fr_1fr] gap-8 p-6 sm:p-10 lg:p-14">
+        <div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium">
+            <span className="text-amber-300">⚡</span>
+            Big Billion Days • Live now
+          </span>
 
-        {/* Footer */}
-        <div className="border-t border-gray-200 p-4 bg-gray-50">
-            <button 
-                className="w-full bg-[#2874f0] hover:bg-blue-700 text-white py-3 rounded-lg transition-colors text-sm font-semibold"
-                onClick={() => navigate(`/results?category=${category.category}`)}
+          <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.1]">
+            Up to <span className="text-amber-300">80% off</span> on
+            Electronics, Fashion &amp; more
+          </h1>
+
+          <p className="mt-4 text-slate-300 max-w-lg text-[15px] leading-relaxed">
+            Limited-time deals across thousands of products. Free delivery on
+            orders above ₹499 and easy 7-day returns.
+          </p>
+
+          <div className="mt-7 flex flex-wrap gap-3">
+            <button
+              onClick={() => navigate("/results")}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl bg-white text-slate-900 text-sm font-semibold hover:bg-slate-100 active:scale-[0.98] transition-all"
             >
-                View All in {category.category}
+              Shop now <ArrowRight className="w-4 h-4" />
             </button>
+            <button
+              onClick={() => navigate("/results?category=Electronics")}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-xl border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-all"
+            >
+              Explore electronics
+            </button>
+          </div>
+
+          <dl className="mt-8 grid grid-cols-3 gap-3 max-w-md">
+            {[
+              { k: "10k+", v: "Products" },
+              { k: "24h", v: "Deal refresh" },
+              { k: "7d", v: "Easy returns" },
+            ].map((s) => (
+              <div key={s.v} className="rounded-xl bg-white/5 border border-white/10 px-3 py-2.5">
+                <dd className="text-lg font-bold leading-none">{s.k}</dd>
+                <dt className="text-[11px] text-slate-400 mt-1">{s.v}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
-    </div>
-)}
-                        </div>
-                    ))}
-                </div>
-            </section>
 
-            {/* All Categories Section */}
-            <div className="container mx-auto px-4 py-8">
-                <div className="text-center mb-12">
-                    <h2 className="text-4xl font-bold text-gray-900 mb-4">
-                        All Categories
-                    </h2>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Explore {categories.length} categories with amazing deals
-                    </p>
-                </div>
-
-                {/* Categories Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {categories.map((category, index) => (
-                        <div 
-                            key={index}
-                            className="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 overflow-hidden group"
-                        >
-                            {/* Category Header */}
-                            <div 
-                                className={`p-6 border-b cursor-pointer transition-all duration-200 ${
-                                    selectedCategory?.category === category.category 
-                                        ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-blue-200' 
-                                        : 'hover:bg-gray-50'
-                                }`}
-                            >
-                                <div className="flex items-center justify-between">
-                                    <div 
-                                        className="flex items-center space-x-4 flex-1"
-                                        onClick={() => navigate(`/results?category=${category.category}`)}
-                                    >
-                                        <div className="w-14 h-14 bg-gradient-to-br from-[#2874f0] to-blue-600 rounded-xl flex items-center justify-center shadow-lg">
-                                            <span className="text-2xl text-white">
-                                                {getCategoryIcon(category.category)}
-                                            </span>
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg font-bold text-gray-900 group-hover:text-[#2874f0] transition-colors">
-                                                {category.category}
-                                            </h3>
-                                            <p className="text-sm text-gray-600">
-                                                {category.subCategories.length} sub-categories
-                                            </p>
-                                        </div>
-                                    </div>
-                                    
-                                    <div 
-                                        className={`p-2 rounded-full hover:bg-gray-200 cursor-pointer transition-all duration-200 ${
-                                            selectedCategory?.category === category.category ? 'bg-blue-100 text-blue-600' : 'text-gray-400'
-                                        }`}
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setSelectedCategory(
-                                                selectedCategory?.category === category.category 
-                                                    ? null 
-                                                    : category
-                                            );
-                                        }}
-                                    >
-                                        <ChevronDown className={`h-5 w-5 transition-transform duration-200 ${
-                                            selectedCategory?.category === category.category ? 'rotate-180' : ''
-                                        }`} />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Sub Categories */}
-                            {selectedCategory?.category === category.category && (
-                                <div className="p-4 bg-gradient-to-br from-gray-50 to-white">
-                                    {category.subCategories.length === 0 ? (
-                                        <div className="text-center py-4 text-gray-500">
-                                            No sub-categories available
-                                        </div>
-                                    ) : (
-                                        <div className="space-y-3">
-                                            {category.subCategories.map((subCategory, subIndex) => (
-                                                <div 
-                                                    key={subIndex}
-                                                    className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm"
-                                                >
-                                                    <div 
-                                                        className={`p-4 cursor-pointer transition-all duration-200 ${
-                                                            selectedSubCategory?.subCategory === subCategory.subCategory 
-                                                                ? 'bg-gradient-to-r from-green-50 to-green-100 border-green-200' 
-                                                                : 'hover:bg-gray-50'
-                                                        }`}
-                                                    >
-                                                        <div className="flex items-center justify-between">
-                                                            <div 
-                                                                className="flex items-center space-x-3 flex-1"
-                                                                onClick={() => navigate(`/results?category=${category.category}&subCategory=${subCategory.subCategory}`)}
-                                                            >
-                                                                <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-500 rounded-lg flex items-center justify-center">
-                                                                    <span className="text-white text-sm">🔹</span>
-                                                                </div>
-                                                                <div>
-                                                                    <h4 className="font-semibold text-gray-900">
-                                                                        {subCategory.subCategory}
-                                                                    </h4>
-                                                                    <p className="text-xs text-gray-600">
-                                                                        {subCategory.subSubCategories.length} items
-                                                                    </p>
-                                                                </div>
-                                                            </div>
-                                                            
-                                                            <div 
-                                                                className={`p-1 rounded hover:bg-gray-100 cursor-pointer transition-colors ${
-                                                                    selectedSubCategory?.subCategory === subCategory.subCategory ? 'text-green-600' : 'text-gray-400'
-                                                                }`}
-                                                                onClick={(e) => {
-                                                                    e.stopPropagation();
-                                                                    setSelectedSubCategory(
-                                                                        selectedSubCategory?.subCategory === subCategory.subCategory 
-                                                                            ? null 
-                                                                            : subCategory
-                                                                    );
-                                                                }}
-                                                            >
-                                                                <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${
-                                                                    selectedSubCategory?.subCategory === subCategory.subCategory ? 'rotate-180' : ''
-                                                                }`} />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    {/* Sub-Sub Categories */}
-                                                    {selectedSubCategory?.subCategory === subCategory.subCategory && (
-                                                        <div className="p-3 bg-white border-t">
-                                                            {subCategory.subSubCategories.length === 0 ? (
-                                                                <div className="text-center py-2 text-gray-500 text-sm">
-                                                                    No items available
-                                                                </div>
-                                                            ) : (
-                                                                <div className="grid grid-cols-1 gap-2">
-                                                                    {subCategory.subSubCategories.map((subSubCategory, subSubIndex) => (
-                                                                        <div 
-                                                                            key={subSubIndex}
-                                                                            className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 cursor-pointer transition-all duration-200 group"
-                                                                            onClick={() => navigate(`/results?category=${category.category}&subCategory=${subCategory.subCategory}&subSubCategory=${subSubCategory}`)}
-                                                                        >
-                                                                            <div className="flex items-center space-x-3">
-                                                                                <span className="text-gray-400 group-hover:text-blue-600 transition-colors">🔸</span>
-                                                                                <span className="text-sm font-medium text-gray-700 group-hover:text-blue-600 transition-colors">
-                                                                                    {subSubCategory}
-                                                                                </span>
-                                                                            </div>
-                                                                            <button className="bg-[#2874f0] text-white px-3 py-1 rounded-lg hover:bg-blue-700 transition-all duration-200 text-xs font-semibold">
-                                                                                View
-                                                                            </button>
-                                                                        </div>
-                                                                    ))}
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                            )}
-                        </div>
-                    ))}
-                </div>
-
-                {/* Quick Stats */}
-                {/* {categories.length > 0 && (
-                    <div className="mt-16 bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
-                        <h3 className="text-2xl font-bold text-gray-900 mb-8 text-center">Categories Overview</h3>
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                            <div className="text-center group">
-                                <div className="text-4xl font-bold text-[#2874f0] mb-3 group-hover:scale-110 transition-transform">
-                                    {categories.length}
-                                </div>
-                                <div className="text-gray-600 font-medium">Total Categories</div>
-                            </div>
-                            <div className="text-center group">
-                                <div className="text-4xl font-bold text-green-600 mb-3 group-hover:scale-110 transition-transform">
-                                    {categories.reduce((total, cat) => total + cat.subCategories.length, 0)}
-                                </div>
-                                <div className="text-gray-600 font-medium">Sub Categories</div>
-                            </div>
-                            <div className="text-center group">
-                                <div className="text-4xl font-bold text-purple-600 mb-3 group-hover:scale-110 transition-transform">
-                                    {categories.reduce((total, cat) => 
-                                        total + cat.subCategories.reduce((subTotal, sub) => 
-                                            subTotal + sub.subSubCategories.length, 0
-                                        ), 0
-                                    )}
-                                </div>
-                                <div className="text-gray-600 font-medium">Total Items</div>
-                            </div>
-                            <div className="text-center group">
-                                <div className="text-4xl font-bold text-orange-600 mb-3 group-hover:scale-110 transition-transform">
-                                    {categories.filter(cat => cat.subCategories.length > 0).length}
-                                </div>
-                                <div className="text-gray-600 font-medium">Active Categories</div>
-                            </div>
-                        </div>
-                    </div>
-                )} */}
+        {/* Right floating card (desktop) */}
+        <div className="hidden lg:flex items-center justify-center">
+          <div className="relative w-full max-w-sm">
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/40 to-fuchsia-500/30 rounded-2xl rotate-3 blur-lg" />
+            <div className="relative bg-white text-slate-900 rounded-2xl p-5 shadow-2xl">
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold">
+                  ⚡ Flash deal
+                </span>
+                <span className="text-xs text-stone-500">Ends soon</span>
+              </div>
+              <div className="mt-4 aspect-[4/3] rounded-xl bg-gradient-to-br from-stone-100 to-stone-200 grid place-items-center text-5xl">
+                📦
+              </div>
+              <h3 className="mt-4 font-semibold text-stone-900">Wireless Headphones</h3>
+              <p className="text-sm text-stone-500">Premium noise cancelling</p>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-xl font-bold text-stone-900">₹4,999</span>
+                <span className="text-sm text-stone-400 line-through">₹9,999</span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold ml-auto">
+                  50% off
+                </span>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============================================================
+      FEATURED CATEGORIES
+  ============================================================ */}
+  <section className="container mx-auto px-4 max-w-7xl py-10">
+    <div className="flex items-end justify-between mb-6">
+      <div>
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">
+          Featured categories
+        </h2>
+        <p className="text-sm text-stone-500 mt-1">
+          Hover or tap a category to preview what's inside
+        </p>
+      </div>
+      <button
+        onClick={() => navigate("/results")}
+        className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-700 rounded-lg px-2 py-1"
+      >
+        View all <ChevronRight className="w-4 h-4" />
+      </button>
+    </div>
+
+    <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      {featuredCategories.map((category, index) => {
+        const isOpen = hoverEnter === index;
+        const hasSubs = category.subCategories?.length > 0;
+        const flipPanel = index >= featuredCategories.length - 2;
+
+        return (
+          <div
+            key={index}
+            className="relative"
+            onMouseEnter={() => setHoverEnter(index)}
+            onMouseLeave={() => {
+              setHoverEnter(null);
+              setHoverSubIndex(null);
+            }}
+          >
+            {/* Card */}
+            <button
+              onClick={() => navigate(`/results?category=${category.category}`)}
+              className={`w-full group relative flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all duration-200 ease-out
+                ${
+                  isOpen
+                    ? "bg-indigo-50 border-indigo-200 shadow-md -translate-y-0.5"
+                    : "bg-white border-stone-200 hover:bg-white hover:border-indigo-200 hover:-translate-y-0.5 hover:shadow-md"
+                }`}
+              aria-haspopup={hasSubs ? "true" : undefined}
+              aria-expanded={hasSubs ? isOpen : undefined}
+            >
+              <span
+                className={`w-12 h-12 grid place-items-center rounded-xl text-xl transition-all duration-200 ${
+                  isOpen
+                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+                    : "bg-stone-100 text-indigo-600 group-hover:bg-indigo-50"
+                }`}
+              >
+                {getCategoryIcon(category.category)}
+              </span>
+
+              <span className="text-[13px] font-semibold text-stone-800 group-hover:text-indigo-700 line-clamp-1">
+                {category.category}
+              </span>
+
+              <span className="text-[11px] text-stone-500">
+                {category.subCategories?.length ?? 0} sub
+              </span>
+
+              {hasSubs && (
+                <ChevronDown
+                  className={`absolute top-2 right-2 w-3.5 h-3.5 transition-transform duration-200 ${
+                    isOpen ? "rotate-180 text-indigo-500" : "text-stone-300"
+                  }`}
+                />
+              )}
+            </button>
+
+            {/* Mega Panel */}
+            {isOpen && hasSubs && (
+              <div
+                role="menu"
+                className={`hidden lg:block absolute top-full mt-2 w-[320px] bg-white border border-stone-200 rounded-2xl shadow-2xl shadow-stone-900/10 overflow-hidden z-50
+                  ${flipPanel ? "right-0" : "left-0"}`}
+              >
+                {/* Panel header */}
+                <div className="px-4 py-3 border-b border-stone-100 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-stone-50">
+                  <div className="min-w-0">
+                    <p className="text-[11px] uppercase tracking-wide text-stone-500 font-semibold">
+                      Category
+                    </p>
+                    <h4 className="text-sm font-semibold text-stone-900 truncate">
+                      {category.category}
+                    </h4>
+                  </div>
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-white text-indigo-700 text-[11px] font-semibold border border-indigo-100">
+                    {category.subCategories.length} sub
+                  </span>
+                </div>
+
+                {/* Sub list */}
+                <ul className="max-h-[340px] overflow-y-auto py-1">
+                  {category.subCategories.map((subCategory, subIndex) => (
+                    <li
+                      key={subIndex}
+                      className="relative"
+                      onMouseEnter={() => setHoverSubIndex(subIndex)}
+                      onMouseLeave={() => setHoverSubIndex(null)}
+                    >
+                      <button
+                        onClick={() =>
+                          navigate(
+                            `/results?category=${category.category}&subCategory=${subCategory.subCategory}`
+                          )
+                        }
+                        className="w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-stone-50 transition-colors"
+                      >
+                        <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 grid place-items-center shrink-0">
+                          <TagIcon />
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-medium text-stone-800 truncate">
+                            {subCategory.subCategory}
+                          </span>
+                          <span className="block text-[11px] text-stone-500">
+                            {subCategory.subSubCategories?.length ?? 0} items
+                          </span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
+                      </button>
+
+                      {/* Sub-sub flyout */}
+                      {hoverSubIndex === subIndex &&
+                        subCategory.subSubCategories?.length > 0 && (
+                          <div
+                            className={`absolute top-0 w-[280px] bg-white border border-stone-200 rounded-xl shadow-2xl shadow-stone-900/10 overflow-hidden
+                              ${flipPanel ? "right-full mr-2" : "left-full ml-2"}`}
+                          >
+                            <div className="px-3 py-2.5 border-b border-stone-100 bg-stone-50">
+                              <p className="text-[11px] uppercase tracking-wide text-stone-500 font-semibold truncate">
+                                {subCategory.subCategory}
+                              </p>
+                            </div>
+                            <ul className="max-h-[260px] overflow-y-auto p-1.5">
+                              {subCategory.subSubCategories.map(
+                                (subSub, i) => (
+                                  <li key={i}>
+                                    <button
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        navigate(
+                                          `/results?category=${category.category}&subCategory=${subCategory.subCategory}&subSubCategory=${subSub}`
+                                        );
+                                      }}
+                                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-left text-sm text-stone-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+                                      <span className="truncate flex-1">
+                                        {subSub}
+                                      </span>
+                                      <ChevronRight className="w-3.5 h-3.5 opacity-50 shrink-0" />
+                                    </button>
+                                  </li>
+                                )
+                              )}
+                            </ul>
+                          </div>
+                        )}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Footer */}
+                <button
+                  onClick={() =>
+                    navigate(`/results?category=${category.category}`)
+                  }
+                  className="w-full h-11 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition-colors border-t border-stone-100"
+                >
+                  View all in {category.category}
+                </button>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  {/* ============================================================
+      ALL CATEGORIES
+  ============================================================ */}
+  <section className="container mx-auto px-4 max-w-7xl pb-14">
+    <div className="text-center max-w-2xl mx-auto mb-10">
+      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-3 border border-indigo-100">
+        📁 Browse catalog
+      </span>
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
+        All categories
+      </h2>
+      <p className="text-stone-500 mt-2">
+        Explore{" "}
+        <span className="font-semibold text-stone-700">
+          {categories.length}
+        </span>{" "}
+        categories with amazing deals
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {categories.map((category, index) => {
+        const isOpenCat =
+          selectedCategory?.category === category.category;
+
+        // Accent rotation
+        const accents = [
+          { soft: "bg-indigo-50 text-indigo-600", solid: "bg-indigo-600", border: "border-indigo-200" },
+          { soft: "bg-orange-50 text-orange-600", solid: "bg-orange-600", border: "border-orange-200" },
+          { soft: "bg-emerald-50 text-emerald-600", solid: "bg-emerald-600", border: "border-emerald-200" },
+          { soft: "bg-rose-50 text-rose-600", solid: "bg-rose-600", border: "border-rose-200" },
+          { soft: "bg-sky-50 text-sky-600", solid: "bg-sky-600", border: "border-sky-200" },
+          { soft: "bg-violet-50 text-violet-600", solid: "bg-violet-600", border: "border-violet-200" },
+        ];
+        const accent = accents[index % accents.length];
+
+        return (
+          <article
+            key={index}
+            className={`bg-white border rounded-2xl overflow-hidden transition-all duration-200 ease-out ${
+              isOpenCat
+                ? `${accent.border} shadow-lg shadow-stone-900/5`
+                : "border-stone-200 hover:border-stone-300 hover:shadow-md"
+            }`}
+          >
+            {/* Header */}
+            <button
+              onClick={() =>
+                setSelectedCategory(
+                  isOpenCat ? null : category
+                )
+              }
+              aria-expanded={isOpenCat}
+              className={`w-full flex items-center gap-3 p-4 text-left transition-colors ${
+                isOpenCat ? "bg-stone-50" : "hover:bg-stone-50"
+              }`}
+            >
+              <span
+                className={`w-11 h-11 rounded-xl grid place-items-center text-xl shrink-0 transition-all duration-200 ${
+                  isOpenCat
+                    ? `${accent.solid} text-white shadow-md`
+                    : accent.soft
+                }`}
+              >
+                {getCategoryIcon(category.category)}
+              </span>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="text-[15px] font-semibold text-stone-900 truncate">
+                  {category.category}
+                </h3>
+                <p className="text-xs text-stone-500 mt-0.5">
+                  {category.subCategories.length} sub-categories
+                </p>
+              </div>
+
+              <span
+                className={`w-8 h-8 grid place-items-center rounded-lg transition-all duration-200 ${
+                  isOpenCat
+                    ? "bg-white shadow-sm text-stone-700"
+                    : "text-stone-400"
+                }`}
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    isOpenCat ? "rotate-180" : ""
+                  }`}
+                />
+              </span>
+            </button>
+
+            {/* Expandable body */}
+            <div
+              className={`grid transition-all duration-300 ease-out ${
+                isOpenCat
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="border-t border-stone-100 bg-stone-50/40 p-3 space-y-2">
+                  {category.subCategories.length === 0 ? (
+                    <div className="text-center py-4 text-sm text-stone-500">
+                      No sub-categories available
+                    </div>
+                  ) : (
+                    category.subCategories.map((subCategory, subIdx) => {
+                      const isOpenSub =
+                        selectedSubCategory?.subCategory ===
+                        subCategory.subCategory;
+                      return (
+                        <div
+                          key={subIdx}
+                          className={`bg-white rounded-xl border overflow-hidden transition-colors ${
+                            isOpenSub
+                              ? "border-emerald-200"
+                              : "border-stone-200"
+                          }`}
+                        >
+                          <button
+                            onClick={() =>
+                              setSelectedSubCategory(
+                                isOpenSub ? null : subCategory
+                              )
+                            }
+                            aria-expanded={isOpenSub}
+                            className={`w-full flex items-center gap-3 p-3 text-left transition-colors ${
+                              isOpenSub
+                                ? "bg-emerald-50/50"
+                                : "hover:bg-stone-50"
+                            }`}
+                          >
+                            <span className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 grid place-items-center shrink-0">
+                              <TagIcon />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-medium text-stone-800 truncate">
+                                {subCategory.subCategory}
+                              </span>
+                              <span className="block text-[11px] text-stone-500">
+                                {subCategory.subSubCategories.length} items
+                              </span>
+                            </span>
+                            <ChevronDown
+                              className={`w-4 h-4 text-stone-400 transition-transform duration-200 ${
+                                isOpenSub ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+
+                          <div
+                            className={`grid transition-all duration-300 ease-out ${
+                              isOpenSub
+                                ? "grid-rows-[1fr] opacity-100"
+                                : "grid-rows-[0fr] opacity-0"
+                            }`}
+                          >
+                            <div className="overflow-hidden">
+                              <div className="border-t border-stone-100 p-2 space-y-0.5">
+                                {subCategory.subSubCategories.length ===
+                                0 ? (
+                                  <div className="text-center py-2 text-xs text-stone-500">
+                                    No items available
+                                  </div>
+                                ) : (
+                                  subCategory.subSubCategories.map(
+                                    (subSub, i) => (
+                                      <button
+                                        key={i}
+                                        onClick={() =>
+                                          navigate(
+                                            `/results?category=${category.category}&subCategory=${subCategory.subCategory}&subSubCategory=${subSub}`
+                                          )
+                                        }
+                                        className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-sm text-stone-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                                      >
+                                        <span className="flex items-center gap-2 min-w-0">
+                                          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0" />
+                                          <span className="truncate">
+                                            {subSub}
+                                          </span>
+                                        </span>
+                                        <ChevronRight className="w-3.5 h-3.5 opacity-50 shrink-0" />
+                                      </button>
+                                    )
+                                  )
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</div>
+
     );
 };
 
 export default HomePage;
+function EmptyRow({ label, small }) {
+  return (
+    <div
+      className={`grid place-items-center text-center ${small ? "py-3" : "py-6"} text-slate-500`}
+    >
+      <FiGrid className={`${small ? "w-4 h-4" : "w-5 h-5"} mb-1.5 text-slate-300`} />
+      <p className={`${small ? "text-xs" : "text-sm"}`}>{label}</p>
+    </div>
+  );
+}
